@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Login & Signup</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #5efc82, #2a9d8f);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      border-radius: 15px;
+      width: 380px;
+      color: #fff;
+      padding: 30px 25px;
+    }
+
+    .card h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      height: 45px;
+    }
+
+    .form-control::placeholder {
+     
+    }
+
+    .btn-custom {
+      background: #00c853;
+      border: none;
+      color: #d1d1d1;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      background: #009624;
+    }
+
+    .toggle-link {
+      color: #fff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+.admin-btn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+}
+
+.admin-btn .btn {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 8px rgba(106, 17, 203, 0.4);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-btn .btn:hover {
+  background: linear-gradient(135deg, #5a0fba, #1e63e0);
+  box-shadow: 0 0 10px rgba(106, 17, 203, 0.5);
+}
+
+
+
+    .alert {
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Login Button -->
+  <form action="/admin" method="GET" class="admin-btn">
+    <button type="submit" class="btn btn-outline-light btn-sm">Admin Login</button>
+  </form>
+
+  <!-- Alerts -->
+  {{#if emailExists}}
+  <div class="alert alert-danger">Email id already exists</div>
+  {{/if}}
+
+  {{#if invalidCredentials}}
+  <div class="alert alert-danger">Enter valid email and password</div>
+  {{/if}}
+
+  <!-- Card -->
+  <div class="card">
+    <h3 id="form-title">Login</h3>
+
+    <!-- Login Form -->
+    <form id="login-form" action="/login" method="POST">
+      <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
+      </div>
+      <div class="mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" minlength="8" required>
+      </div>
+      <button type="submit" class="btn-custom">Log In</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register-form" action="/signup" method="POST" style="display:none;">
+      <div class="mb-3">
+        <input type="text" name="username" class="form-control" placeholder="Username" minlength="5" maxlength="15" required>
+      </div>
+      <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email Address" minlength="8" required>
+      </div>
+      <div class="mb-3">
+        <input type="text" name="phonenumber" class="form-control" placeholder="Phone Number" minlength="10" maxlength="10" required>
+      </div>
+      <div class="mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" minlength="8" maxlength="15" required>
+      </div>
+      <input type="hidden" name="userNotDeleted">
+      <button type="submit" class="btn-custom">Register</button>
+    </form>
+
+    <!-- Toggle -->
+    <div class="text-center mt-3">
+      <small>
+        <span id="toggle-text">Don't have an account? </span>
+        <span class="toggle-link" id="toggle-link">Register</span>
+      </small>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $('#toggle-link').click(function(){
+        if ($('#login-form').is(':visible')) {
+          $('#login-form').fadeOut(200, function(){
+            $('#register-form').fadeIn(200);
+            $('#form-title').text('Register');
+            $('#toggle-text').text('Already have an account? ');
+            $('#toggle-link').text('Login');
+          });
+        } else {
+          $('#register-form').fadeOut(200, function(){
+            $('#login-form').fadeIn(200);
+            $('#form-title').text('Login');
+            $('#toggle-text').text("Don't have an account? ");
+            $('#toggle-link').text('Register');
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
